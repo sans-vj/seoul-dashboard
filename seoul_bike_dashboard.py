@@ -32,9 +32,13 @@ def _():
 
 @app.cell
 def _(pd):
+    import io as _io
+    import urllib.request as _request
+
+
     url = "https://sans-vj.github.io/seoul-dashboard/data.csv"
 
-    df = pd.read_csv(url)
+    df = pd.read_csv(_io.BytesIO(_request.urlopen(url).read()))
     return (df,)
 
 
