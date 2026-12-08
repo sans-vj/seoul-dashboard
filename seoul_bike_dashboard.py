@@ -32,8 +32,7 @@ def _():
 
 @app.cell
 def _(pd):
-
-    url = "https://archive.ics.uci.edu/static/public/560/data.csv"
+    url = "https://sans-vj.github.io/seoul-dashboard/data.csv"
 
     df = pd.read_csv(url)
     return (df,)
