@@ -475,20 +475,6 @@ def _(hourly_demand, mo):
     return (b,)
 
 
-@app.cell(hide_code=True)
-def _(mo):
-
-    mo.md("""
-    ---
-    ## Part 2: When is demand hardest to predict?
-
-    The negative binomial model is used for everything below.
-    A **Pearson residual** is the miss of the model (observed minus
-    expected rentals), divided by the spread the model itself expects
-    for that hour. Values beyond ±2 are surprising misses.
-    """)
-
-
 @app.cell
 def _(model_df, nb_model, pois_model):
     res_df = model_df[[
